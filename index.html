@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nikunj Agrawal · Robotics and embedded systems</title>
+    <meta
+      name="description"
+      content="Nikunj Agrawal builds robots, sensors and the firmware between them. Projects in robotics, embedded systems and hardware security."
+    />
+    <meta name="theme-color" content="#e3e5e1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#/work">Skip to projects</a>
+
+    <header class="topbar">
+      <a class="wordmark" href="#/">Nikunj Agrawal</a>
+      <nav aria-label="Sections">
+        <a href="#/work" data-nav="work">Work</a>
+        <a href="#/about" data-nav="about">About</a>
+        <a href="#/toolkit" data-nav="toolkit">Toolkit</a>
+        <a href="#/contact" data-nav="contact">Contact</a>
+        <button class="console-btn" type="button" data-open-console aria-keyshortcuts="/">
+          Console <kbd>/</kbd>
+        </button>
+      </nav>
+    </header>
+
+    <main class="screens">
+      <section class="screen screen-home" id="top" data-screen="home" aria-label="Introduction">
+      <div class="screen-scroll">
+      <div class="hero">
+        <h1 class="hero-name" aria-label="Nikunj Agrawal" tabindex="-1" data-heading>
+          <span>Nikunj</span>
+          <span>Agrawal</span>
+        </h1>
+
+        <canvas
+          id="arm"
+          tabindex="0"
+          aria-label="Interactive robot arm. Use arrow keys to move it and Enter to pick up or place a block."
+        ></canvas>
+
+        <div class="hero-intro">
+          <div class="intro-text">
+            <p class="lede">I build robots, sensors and the firmware between them.</p>
+            <p class="meta">Third-year computer engineering student at Xavier Institute of Engineering, Mumbai.</p>
+            <p class="hint" id="hint">Move your cursor to steer the arm. Click near a block to pick it up.</p>
+          </div>
+          <nav class="home-menu" aria-label="Main menu">
+            <ol>
+              <li><a href="#/work" data-menu><span class="idx">01</span><span class="label">Work</span><span class="go" aria-hidden="true">→</span></a></li>
+              <li><a href="#/about" data-menu><span class="idx">02</span><span class="label">About</span><span class="go" aria-hidden="true">→</span></a></li>
+              <li><a href="#/toolkit" data-menu><span class="idx">03</span><span class="label">Toolkit</span><span class="go" aria-hidden="true">→</span></a></li>
+              <li><a href="#/contact" data-menu><span class="idx">04</span><span class="label">Contact</span><span class="go" aria-hidden="true">→</span></a></li>
+            </ol>
+          </nav>
+        </div>
+
+        <aside class="telemetry" aria-label="Live arm telemetry">
+          <p class="telemetry-title">Joint state <span id="t-mode">homing</span></p>
+          <dl>
+            <div><dt>J1 base</dt><dd id="t-j1">0.0°</dd></div>
+            <div><dt>J2 shoulder</dt><dd id="t-j2">0.0°</dd></div>
+            <div><dt>J3 elbow</dt><dd id="t-j3">0.0°</dd></div>
+            <div><dt>J4 wrist</dt><dd id="t-j4">0.0°</dd></div>
+          </dl>
+          <dl class="tip">
+            <div><dt>Tip x</dt><dd id="t-x">0</dd></div>
+            <div><dt>Tip y</dt><dd id="t-y">0</dd></div>
+            <div><dt>Tip z</dt><dd id="t-z">0</dd></div>
+            <div><dt>Gripper</dt><dd id="t-g">open</dd></div>
+          </dl>
+          <ol class="log" id="log" aria-live="polite"></ol>
+        </aside>
+      </div>
+      </div>
+      </section>
+
+      <section class="screen" id="work" data-screen="work" aria-labelledby="work-h" hidden>
+      <canvas class="screen-bg" aria-hidden="true"></canvas>
+      <div class="screen-scroll">
+      <div class="section">
+        <a class="back" href="#/"><span aria-hidden="true">←</span> Home <kbd>Esc</kbd></a>
+        <div class="section-head">
+          <h2 id="work-h" tabindex="-1" data-heading>Work</h2>
+          <p>What I’ve built, what I’m building, and where each one broke. Open a project for the full spec.</p>
+        </div>
+        <ul class="work-list" id="work-list"></ul>
+      </div>
+      </div>
+      </section>
+
+      <section class="screen" id="about" data-screen="about" aria-labelledby="about-h" hidden>
+      <canvas class="screen-bg" aria-hidden="true"></canvas>
+      <div class="screen-scroll">
+      <div class="section about">
+        <a class="back" href="#/"><span aria-hidden="true">←</span> Home <kbd>Esc</kbd></a>
+        <div class="section-head">
+          <h2 id="about-h" tabindex="-1" data-heading>About</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              I’m Nikunj, a computer engineering student in Mumbai who would rather be soldering. Most of my projects start
+              on a breadboard with whatever parts are in the drawer, and a lot of them are held together with cardboard
+              until they earn a better frame.
+            </p>
+            <p>
+              I like the layer where software meets the physical world: making sensor data trustworthy, getting a servo to
+              do what the math says, and simulating a robot properly before spending money on one. I’m working towards a
+              master’s in robotics, with legged robots, aerial robots and learning-based control as the long-term focus.
+            </p>
+          </div>
+          <div class="now">
+            <h3>Right now</h3>
+            <ul>
+              <li>Finishing the glove-controlled arm and filming each build step</li>
+              <li>Testing adaptive fins on a cardboard wind rig for MANTIS</li>
+              <li>Fixing SoundSense’s habit of calling every loud noise a fire alarm</li>
+              <li>Writing up TrustCase as a research paper</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      </div>
+      </section>
+
+      <section class="screen" id="toolkit" data-screen="toolkit" aria-labelledby="toolkit-h" hidden>
+      <canvas class="screen-bg" aria-hidden="true"></canvas>
+      <div class="screen-scroll">
+      <div class="section">
+        <a class="back" href="#/"><span aria-hidden="true">←</span> Home <kbd>Esc</kbd></a>
+        <div class="section-head">
+          <h2 id="toolkit-h" tabindex="-1" data-heading>Toolkit</h2>
+          <p>Things I’ve used in real projects, not just tutorials.</p>
+        </div>
+        <div class="toolkit" id="toolkit-grid"></div>
+      </div>
+      </div>
+      </section>
+
+      <section class="screen" id="contact" data-screen="contact" aria-labelledby="contact-h" hidden>
+      <canvas class="screen-bg" aria-hidden="true"></canvas>
+      <div class="screen-scroll">
+      <div class="section contact">
+        <a class="back" href="#/"><span aria-hidden="true">←</span> Home <kbd>Esc</kbd></a>
+        <div class="section-head">
+          <h2 id="contact-h" tabindex="-1" data-heading>Contact</h2>
+          <p>Internships, research, collaborations, or just a question about a build.</p>
+        </div>
+        <a class="email" id="email-link" href="mailto:nikunj.agr0905@gmail.com">nikunj.agr0905@gmail.com</a>
+        <ul class="contact-links" id="contact-links"></ul>
+      </div>
+      <footer class="footer">
+        <p>Built from scratch with Three.js. The arm runs real two-link inverse kinematics.</p>
+        <p>Press <kbd>/</kbd> to open the console.</p>
+      </footer>
+      </div>
+      </section>
+    </main>
+
+    <p class="keys" id="keys" aria-hidden="true">↑↓ select · Enter open · Esc back</p>
+    <div class="wipe-line" aria-hidden="true"></div>
+
+    <div class="console" id="console" role="dialog" aria-modal="true" aria-label="Console" hidden>
+      <div class="console-inner">
+        <div class="console-bar">
+          <span>nikunj@lab</span>
+          <button type="button" data-close-console aria-label="Close console">Esc</button>
+        </div>
+        <div class="console-out" id="console-out" aria-live="polite"></div>
+        <form class="console-form" id="console-form" autocomplete="off">
+          <label for="console-in">$</label>
+          <input id="console-in" type="text" spellcheck="false" autocapitalize="off" placeholder="type help" />
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
