@@ -303,7 +303,7 @@ const commands = {
       [
         'whoami            who built this',
         'ls                list projects',
-        'open &lt;project&gt;    expand a project, e.g. open mantis',
+        'open &lt;project&gt;    expand a project, e.g. open trustcase',
         'goto &lt;section&gt;    work, about, toolkit or contact',
         'grab              make the arm pick up or place a block',
         'home              re-run the arm’s homing sequence',

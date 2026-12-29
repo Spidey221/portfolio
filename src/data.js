@@ -25,59 +25,18 @@ export const projects = [
     stack: ['ESP32', 'C++', 'MQTT', 'Node.js', 'MongoDB', 'React', 'Solidity'],
   },
   {
-    id: 'mantis',
-    name: 'Project MANTIS',
-    summary: 'A drone that adjusts its fins to the wind and perches like an insect.',
+    id: 'hospital-robot',
+    name: 'Hospital logistics robot',
+    summary: 'A mobile manipulator that runs hospital deliveries without spreading contamination.',
     status: 'simulation',
     statusLabel: 'In simulation',
     does:
-      'A bio-inspired aerial robot: a quadrotor base with adaptive aerodynamic fins, articulated perching legs and wind-aware flight. I’m building it simulation-first and will buy the hardware once the physics says it’s worth it.',
+      'Handles routine hospital logistics, like urgent STAT deliveries and waste or hazardous-waste pickup, while keeping clean and contaminated loads apart so it never carries infection from one ward to the next.',
     built:
-      'Full articulated URDF/Xacro model with 10 moving joints, validated in RViz. It stands and lifts off in Gazebo Harmonic. ROS 2 Jazzy in WSL2, with ArduPilot SITL next for real flight control and wind.',
+      'Simulation first in NVIDIA Isaac Sim with Python. The physical version is a 4WD chassis with 300 RPM BO motors on a DRV8833 driver, three VL53L0X distance sensors, a 3S LiPo stepped down through an LM2596, and an ESP32 running it. The 5-DOF arm uses MG90S servos.',
     notes:
-      'Before scaling up I’m building Prototype 0: a cardboard pendulum rig with a fan, measuring with an MPU6050 whether an adaptive fin cuts wind-induced swing compared with a fixed one.',
-    stack: ['ROS 2', 'Gazebo', 'URDF/Xacro', 'ArduPilot SITL', 'MPU6050'],
-  },
-  {
-    id: 'glove-arm',
-    name: 'Glove-controlled arm',
-    summary: 'A 4-DoF robot arm that copies my hand through a sensor glove.',
-    status: 'building',
-    statusLabel: 'Building',
-    does:
-      'Flex sensors on the fingers drive the gripper and an MPU6050 on the wrist drives the joints. Move your hand and the arm follows.',
-    built:
-      'Cardboard frame, six MG90S servos with doubled shoulder and elbow joints for torque, and a PCA9685 servo driver on two ESP32s. 2S 18650 power with a boost converter.',
-    notes:
-      'The logic rail and both servo rails passed testing, and all six servos are centred with horns fitted. I’m documenting each build step on YouTube.',
-    stack: ['ESP32', 'PCA9685', 'MPU6050', 'Flex sensors', 'C++'],
-  },
-  {
-    id: 'soundsense',
-    name: 'SoundSense',
-    summary: 'A wearable that turns important sounds into vibrations.',
-    status: 'building',
-    statusLabel: 'Live testing',
-    does:
-      'It listens for events like alarms and horns in real time and signals each one with a vibration on the wrist, for people who can’t rely on hearing them.',
-    built: 'ESP32 with a microphone and a vibration motor running on-device sound event classification.',
-    notes:
-      'In live testing, car horns and a baby crying are still getting classified as a fire alarm. That’s what I’m fixing now.',
-    stack: ['ESP32', 'TinyML', 'Audio DSP', 'Haptics'],
-  },
-  {
-    id: 'net-analyzer',
-    name: 'Pocket network analyzer',
-    summary: 'A battery-powered box that measures how good a Wi-Fi network really is.',
-    status: 'working',
-    statusLabel: 'Working',
-    does:
-      'Joins a network and measures latency, round-trip time, jitter and packet loss, with results on an OLED and a quick health read on an LED strip.',
-    built:
-      'ESP32, 0.96" OLED, WS2812B strip and WiFiManager for setup. Powered by a single 18650 through a TP4056 and a boost converter tuned to 5.0 V, all in a cardboard enclosure.',
-    notes:
-      'I only had one veroboard, so the power stage got soldered and everything else stayed on a hidden breadboard.',
-    stack: ['ESP32', 'Networking', 'WS2812B', 'Power electronics'],
+      'The software is ahead of the hardware right now. I’m 3D printing the whole arm, from base to gripper, on the college lab printer instead of buying an acrylic bracket kit.',
+    stack: ['Isaac Sim', 'Python', 'ESP32', 'DRV8833', 'VL53L0X', '3D printing'],
   },
   {
     id: 'tapi',
@@ -106,8 +65,14 @@ export const projects = [
 ];
 
 export const toolkit = [
-  { group: 'Embedded', items: ['ESP32 and Arduino', 'C and C++', 'I²C, SPI and PWM', 'Sensor fusion (IMU)', 'Battery and power design'] },
-  { group: 'Robotics', items: ['ROS 2 Jazzy', 'Gazebo Harmonic', 'URDF and Xacro', 'Webots', 'Inverse kinematics'] },
+  {
+    group: 'Embedded',
+    items: ['ESP32 and Arduino', 'C and C++', 'I²C, SPI and PWM', 'Motor drivers and ToF sensors', 'Battery and power design', '3D printing'],
+  },
+  {
+    group: 'Robotics',
+    items: ['ROS 2 Jazzy', 'NVIDIA Isaac Sim', 'Gazebo Harmonic', 'URDF and Xacro', 'Inverse kinematics', 'Webots'],
+  },
   { group: 'Software', items: ['Python, FastAPI', 'Node.js, MongoDB', 'React and Vite', 'MQTT', 'Arch Linux'] },
-  { group: 'ML and security', items: ['NumPy, PyTorch', 'TinyML', 'Hash chains and Merkle trees', 'Solidity (Polygon Amoy)'] },
+  { group: 'ML and security', items: ['NumPy, PyTorch', 'Satellite remote sensing', 'Hash chains and Merkle trees', 'Solidity (Polygon Amoy)'] },
 ];
